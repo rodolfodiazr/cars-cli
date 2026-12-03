@@ -182,11 +182,11 @@ func parseUpdateCarArgs(args []string) (commands.UpdateCarParams, error) {
 
 	return commands.UpdateCarParams{
 		ID:       *carID,
-		Make:     *carMake,
-		Model:    *carModel,
-		Color:    *carColor,
-		Category: *carCategory,
-		Year:     *carYear,
+		Make:     carMake,
+		Model:    carModel,
+		Color:    carColor,
+		Category: carCategory,
+		Year:     carYear,
 		Package:  carPackage,
 		Mileage:  carMileage,
 		Price:    carPrice,
