@@ -36,6 +36,7 @@ type Car interface {
 	GetCar(ctx context.Context, carID string) (car.Car, error)
 	CreateCar(ctx context.Context, req car.CreateCar) (string, error)
 	UpdateCar(ctx context.Context, carID string, req car.UpdateCar) error
+	PartialUpdateCar(ctx context.Context, carID string, req car.UpdateCar) error
 	DeleteCar(ctx context.Context, carID string) error
 }
 
@@ -212,6 +213,11 @@ func (c *carClient) UpdateCar(ctx context.Context, carID string, req car.UpdateC
 		}
 		return err
 	}
+	return nil
+}
+
+// PartialUpdateCar ...
+func (c *carClient) PartialUpdateCar(ctx context.Context, carID string, req car.UpdateCar) error {
 	return nil
 }
 

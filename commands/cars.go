@@ -171,8 +171,8 @@ func (c *Cars) Update(ctx context.Context, params UpdateCarParams) error {
 	return nil
 }
 
-func (c *Cars) PartialUpdate(ctx context.Context) error {
-	return nil
+func (c *Cars) PartialUpdate(ctx context.Context, params UpdateCarParams) error {
+	return c.client.PartialUpdateCar(ctx, params.ID, car.UpdateCar{})
 }
 
 // Delete deletes a car by its ID.
