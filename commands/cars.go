@@ -172,7 +172,24 @@ func (c *Cars) Update(ctx context.Context, params UpdateCarParams) error {
 }
 
 func (c *Cars) PartialUpdate(ctx context.Context, params UpdateCarParams) error {
-	return c.client.PartialUpdateCar(ctx, params.ID, car.UpdateCar{})
+	req := car.UpdateCar{
+		Make:     *params.Make,
+		Model:    *params.Model,
+		Color:    *params.Color,
+		Category: *params.Category,
+		Year:     *params.Year,
+		Package:  params.Package,
+		Mileage:  params.Mileage,
+		Price:    params.Price,
+	}
+
+	if err := c.client.PartialUpdateCar(ctx, params.ID, req); err != nil {
+		return fmt.Errorf("update car %s: %w", params.ID, err)
+	}
+
+	fmt.Printf("Car updated successfully (ID: %s)", params.ID)
+
+	return nil
 }
 
 // Delete deletes a car by its ID.

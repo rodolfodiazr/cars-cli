@@ -183,11 +183,11 @@ func (c *carClient) UpdateCar(ctx context.Context, carID string, req car.UpdateC
 	path := fmt.Sprintf("/cars/%s", carID)
 
 	payload := UpdateCarRequest{
-		Make:     req.Make,
-		Model:    req.Model,
-		Color:    req.Color,
-		Category: req.Category,
-		Year:     req.Year,
+		Make:     &req.Make,
+		Model:    &req.Model,
+		Color:    &req.Color,
+		Category: &req.Category,
+		Year:     &req.Year,
 		Package:  req.Package,
 		Mileage:  req.Mileage,
 		Price:    req.Price,
@@ -218,6 +218,42 @@ func (c *carClient) UpdateCar(ctx context.Context, carID string, req car.UpdateC
 
 // PartialUpdateCar ...
 func (c *carClient) PartialUpdateCar(ctx context.Context, carID string, req car.UpdateCar) error {
+	if carID == "" {
+		return ErrEmptyCarID
+	}
+	path := fmt.Sprintf("/cars/%s", carID)
+
+	payload := UpdateCarRequest{
+		Make:     &req.Make,
+		Model:    &req.Model,
+		Color:    &req.Color,
+		Category: &req.Category,
+		Year:     &req.Year,
+		Package:  req.Package,
+		Mileage:  req.Mileage,
+		Price:    req.Price,
+	}
+
+	request, err := BuildRequest(http.MethodPatch, c.basePath, path, nil, payload)
+	if err != nil {
+		return err
+	}
+	request = request.WithContext(ctx)
+
+	// Make the request
+	if err := Do(c.httpClient, request, nil); err != nil {
+		var responseErr HttpResponseError
+		if errors.As(err, &responseErr) {
+			if responseErr.StatusCode == http.StatusBadRequest {
+				var validationErr CarValidationError
+				if err := json.Unmarshal([]byte(responseErr.ResponseBody), &validationErr); err != nil {
+					return err
+				}
+				return c.translateValidationError(validationErr)
+			}
+		}
+		return err
+	}
 	return nil
 }
 
