@@ -152,11 +152,11 @@ func (c *Cars) Create(ctx context.Context, params CreateCarParams) error {
 // Update updates a car using the provided parameters.
 func (c *Cars) Update(ctx context.Context, params UpdateCarParams) error {
 	req := car.UpdateCar{
-		Make:     *params.Make,
-		Model:    *params.Model,
-		Color:    *params.Color,
-		Category: *params.Category,
-		Year:     *params.Year,
+		Make:     params.Make,
+		Model:    params.Model,
+		Color:    params.Color,
+		Category: params.Category,
+		Year:     params.Year,
 		Package:  params.Package,
 		Mileage:  params.Mileage,
 		Price:    params.Price,
@@ -173,11 +173,11 @@ func (c *Cars) Update(ctx context.Context, params UpdateCarParams) error {
 
 func (c *Cars) PartialUpdate(ctx context.Context, params UpdateCarParams) error {
 	req := car.UpdateCar{
-		Make:     *params.Make,
-		Model:    *params.Model,
-		Color:    *params.Color,
-		Category: *params.Category,
-		Year:     *params.Year,
+		Make:     params.Make,
+		Model:    params.Model,
+		Color:    params.Color,
+		Category: params.Category,
+		Year:     params.Year,
 		Package:  params.Package,
 		Mileage:  params.Mileage,
 		Price:    params.Price,

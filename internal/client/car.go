@@ -183,11 +183,11 @@ func (c *carClient) UpdateCar(ctx context.Context, carID string, req car.UpdateC
 	path := fmt.Sprintf("/cars/%s", carID)
 
 	payload := UpdateCarRequest{
-		Make:     &req.Make,
-		Model:    &req.Model,
-		Color:    &req.Color,
-		Category: &req.Category,
-		Year:     &req.Year,
+		Make:     req.Make,
+		Model:    req.Model,
+		Color:    req.Color,
+		Category: req.Category,
+		Year:     req.Year,
 		Package:  req.Package,
 		Mileage:  req.Mileage,
 		Price:    req.Price,
@@ -224,11 +224,11 @@ func (c *carClient) PartialUpdateCar(ctx context.Context, carID string, req car.
 	path := fmt.Sprintf("/cars/%s", carID)
 
 	payload := UpdateCarRequest{
-		Make:     &req.Make,
-		Model:    &req.Model,
-		Color:    &req.Color,
-		Category: &req.Category,
-		Year:     &req.Year,
+		Make:     req.Make,
+		Model:    req.Model,
+		Color:    req.Color,
+		Category: req.Category,
+		Year:     req.Year,
 		Package:  req.Package,
 		Mileage:  req.Mileage,
 		Price:    req.Price,

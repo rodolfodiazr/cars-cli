@@ -32,11 +32,11 @@ type CreateCar struct {
 
 // UpdateCar represents the information used to update a car.
 type UpdateCar struct {
-	Make     string
-	Model    string
-	Color    string
-	Category string
-	Year     int
+	Make     *string
+	Model    *string
+	Color    *string
+	Category *string
+	Year     *int
 	Package  *string
 	Mileage  *int64
 	Price    *int64

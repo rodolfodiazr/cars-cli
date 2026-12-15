@@ -185,15 +185,30 @@ func parseUpdateCarArgs(args []string) (commands.UpdateCarParams, error) {
 		return commands.UpdateCarParams{}, fmt.Errorf("missing required flag: -id")
 	}
 
-	return commands.UpdateCarParams{
-		ID:       *carID,
-		Make:     carMake,
-		Model:    carModel,
-		Color:    carColor,
-		Category: carCategory,
-		Year:     carYear,
-		Package:  carPackage,
-		Mileage:  carMileage,
-		Price:    carPrice,
-	}, nil
+	params := commands.UpdateCarParams{
+		ID: *carID,
+	}
+
+	flags.Visit(func(f *flag.Flag) {
+		switch f.Name {
+		case "make":
+			params.Make = carMake
+		case "model":
+			params.Model = carModel
+		case "color":
+			params.Color = carColor
+		case "category":
+			params.Category = carCategory
+		case "year":
+			params.Year = carYear
+		case "package":
+			params.Package = carPackage
+		case "mileage":
+			params.Mileage = carMileage
+		case "price":
+			params.Price = carPrice
+		}
+	})
+
+	return params, nil
 }
