@@ -67,7 +67,6 @@ func run(args []string) error {
 		if err != nil {
 			return fmt.Errorf("invalid update arguments: %w", err)
 		}
-
 		return cars.PartialUpdate(ctx, params)
 
 	case "delete":
