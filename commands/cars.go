@@ -171,6 +171,7 @@ func (c *Cars) Update(ctx context.Context, params UpdateCarParams) error {
 	return nil
 }
 
+// PartialUpdate partially updates an existing car.
 func (c *Cars) PartialUpdate(ctx context.Context, params UpdateCarParams) error {
 	req := car.UpdateCar{
 		Make:     params.Make,

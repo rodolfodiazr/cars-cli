@@ -216,7 +216,7 @@ func (c *carClient) UpdateCar(ctx context.Context, carID string, req car.UpdateC
 	return nil
 }
 
-// PartialUpdateCar ...
+// PartialUpdateCar partially updates an existing car by its ID.
 func (c *carClient) PartialUpdateCar(ctx context.Context, carID string, req car.UpdateCar) error {
 	if carID == "" {
 		return ErrEmptyCarID
