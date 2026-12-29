@@ -26,6 +26,7 @@ cars list [--make <make>] [--model <model>] [--year <year>]
 cars get -id <id>
 cars create --make <make> --model <model> --color <color> --category <category> --year <year>
 cars update -id <id> [--make <make>] [--model <model>] [--color <color>] [--category <category>] [--year <year>]
+cars partial-update -id <id> [--make <make>] [--model <model>] [--color <color>] [--category <category>] [--year <year>]
 cars delete -id <id>
 ```
 
