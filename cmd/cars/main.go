@@ -77,7 +77,7 @@ func run(args []string) error {
 		return cars.Delete(ctx, carID)
 
 	default:
-		return fmt.Errorf("unknown command %q: available commands: list, get, create, update, delete", args[0])
+		return fmt.Errorf("unknown command %q: available commands: list, get, create, update, partial-update, delete", args[0])
 	}
 }
 
