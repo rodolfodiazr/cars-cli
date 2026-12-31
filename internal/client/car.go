@@ -177,84 +177,12 @@ func (c *carClient) CreateCar(ctx context.Context, req car.CreateCar) (string, e
 
 // UpdateCar updates a car by its id.
 func (c *carClient) UpdateCar(ctx context.Context, carID string, req car.UpdateCar) error {
-	if carID == "" {
-		return ErrEmptyCarID
-	}
-	path := fmt.Sprintf("/cars/%s", carID)
-
-	payload := UpdateCarRequest{
-		Make:     req.Make,
-		Model:    req.Model,
-		Color:    req.Color,
-		Category: req.Category,
-		Year:     req.Year,
-		Package:  req.Package,
-		Mileage:  req.Mileage,
-		Price:    req.Price,
-	}
-
-	request, err := BuildRequest(http.MethodPut, c.basePath, path, nil, payload)
-	if err != nil {
-		return err
-	}
-	request = request.WithContext(ctx)
-
-	// Make the request
-	if err := Do(c.httpClient, request, nil); err != nil {
-		var responseErr HttpResponseError
-		if errors.As(err, &responseErr) {
-			if responseErr.StatusCode == http.StatusBadRequest {
-				var validationErr CarValidationError
-				if err := json.Unmarshal([]byte(responseErr.ResponseBody), &validationErr); err != nil {
-					return err
-				}
-				return c.translateValidationError(validationErr)
-			}
-		}
-		return err
-	}
-	return nil
+	return c.updateCar(ctx, http.MethodPut, carID, req)
 }
 
 // PartialUpdateCar partially updates an existing car by its ID.
 func (c *carClient) PartialUpdateCar(ctx context.Context, carID string, req car.UpdateCar) error {
-	if carID == "" {
-		return ErrEmptyCarID
-	}
-	path := fmt.Sprintf("/cars/%s", carID)
-
-	payload := UpdateCarRequest{
-		Make:     req.Make,
-		Model:    req.Model,
-		Color:    req.Color,
-		Category: req.Category,
-		Year:     req.Year,
-		Package:  req.Package,
-		Mileage:  req.Mileage,
-		Price:    req.Price,
-	}
-
-	request, err := BuildRequest(http.MethodPatch, c.basePath, path, nil, payload)
-	if err != nil {
-		return err
-	}
-	request = request.WithContext(ctx)
-
-	// Make the request
-	if err := Do(c.httpClient, request, nil); err != nil {
-		var responseErr HttpResponseError
-		if errors.As(err, &responseErr) {
-			if responseErr.StatusCode == http.StatusBadRequest {
-				var validationErr CarValidationError
-				if err := json.Unmarshal([]byte(responseErr.ResponseBody), &validationErr); err != nil {
-					return err
-				}
-				return c.translateValidationError(validationErr)
-			}
-		}
-		return err
-	}
-	return nil
+	return c.updateCar(ctx, http.MethodPatch, carID, req)
 }
 
 // DeleteCar deletes a car by its id.
@@ -276,6 +204,46 @@ func (c *carClient) DeleteCar(ctx context.Context, carID string) error {
 		if errors.As(err, &responseErr) {
 			if responseErr.StatusCode == http.StatusNotFound {
 				return ErrCarNotFound
+			}
+		}
+		return err
+	}
+	return nil
+}
+
+func (c *carClient) updateCar(ctx context.Context, method, carID string, req car.UpdateCar) error {
+	if carID == "" {
+		return ErrEmptyCarID
+	}
+	path := fmt.Sprintf("/cars/%s", carID)
+
+	payload := UpdateCarRequest{
+		Make:     req.Make,
+		Model:    req.Model,
+		Color:    req.Color,
+		Category: req.Category,
+		Year:     req.Year,
+		Package:  req.Package,
+		Mileage:  req.Mileage,
+		Price:    req.Price,
+	}
+
+	request, err := BuildRequest(method, c.basePath, path, nil, payload)
+	if err != nil {
+		return err
+	}
+	request = request.WithContext(ctx)
+
+	// Make the request
+	if err := Do(c.httpClient, request, nil); err != nil {
+		var responseErr HttpResponseError
+		if errors.As(err, &responseErr) {
+			if responseErr.StatusCode == http.StatusBadRequest {
+				var validationErr CarValidationError
+				if err := json.Unmarshal([]byte(responseErr.ResponseBody), &validationErr); err != nil {
+					return err
+				}
+				return c.translateValidationError(validationErr)
 			}
 		}
 		return err
