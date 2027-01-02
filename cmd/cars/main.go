@@ -56,14 +56,14 @@ func run(args []string) error {
 		return cars.Create(ctx, params)
 
 	case "update":
-		params, err := parseUpdateCarArgs(args[1:])
+		params, err := parseUpdateCarArgs("update", args[1:])
 		if err != nil {
 			return fmt.Errorf("invalid update arguments: %w", err)
 		}
 		return cars.Update(ctx, params)
 
 	case "partial-update":
-		params, err := parseUpdateCarArgs(args[1:])
+		params, err := parseUpdateCarArgs("partial-update", args[1:])
 		if err != nil {
 			return fmt.Errorf("invalid partial update arguments: %w", err)
 		}
@@ -158,8 +158,8 @@ func parseCreateCarArgs(args []string) (commands.CreateCarParams, error) {
 	}, nil
 }
 
-func parseUpdateCarArgs(args []string) (commands.UpdateCarParams, error) {
-	flags := flag.NewFlagSet("update", flag.ContinueOnError)
+func parseUpdateCarArgs(command string, args []string) (commands.UpdateCarParams, error) {
+	flags := flag.NewFlagSet(command, flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 
 	carID := flags.String("id", "", "id")
