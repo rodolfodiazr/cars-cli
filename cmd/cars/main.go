@@ -65,7 +65,7 @@ func run(args []string) error {
 	case "partial-update":
 		params, err := parseUpdateCarArgs(args[1:])
 		if err != nil {
-			return fmt.Errorf("invalid update arguments: %w", err)
+			return fmt.Errorf("invalid partial update arguments: %w", err)
 		}
 		return cars.PartialUpdate(ctx, params)
 
